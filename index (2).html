@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#eee5d9">
+  <title>The Reading Nook</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <div class="eyebrow">♡ YOUR PERSONAL BOOK JOURNAL ♡</div>
+      <h1>The Reading Nook</h1>
+      <p class="tagline">Collect stories. Create memories.</p>
+      <div class="stats">
+        <div><strong id="stat-read">0</strong><span>Books read</span></div>
+        <div><strong id="stat-streak">0 🔥</strong><span>Day streak</span></div>
+        <div><strong id="stat-days">0</strong><span>Reading days</span></div>
+      </div>
+    </header>
+
+    <section class="auth panel">
+      <div>
+        <h2 id="auth-heading">Your private reading account</h2>
+        <p id="auth-note">Sign in to keep your books and reading history saved online.</p>
+      </div>
+      <div class="auth-fields">
+        <input id="email" type="email" placeholder="Email address" autocomplete="email">
+        <input id="password" type="password" placeholder="Password" autocomplete="current-password">
+        <div class="actions">
+          <button id="signup">Create account</button>
+          <button id="login" class="secondary">Sign in</button>
+          <button id="logout" class="secondary hidden">Sign out</button>
+        </div>
+      </div>
+      <p class="notice" id="auth-status">Add your Supabase project details in app.js to enable online saving.</p>
+    </section>
+
+    <nav class="tabs">
+      <button class="tab active" data-tab="shelf">📚 Shelf</button>
+      <button class="tab" data-tab="calendar">🗓 Calendar</button>
+      <button class="tab" data-tab="goals">🎯 Goals</button>
+      <button class="tab" data-tab="customize">🎨 Customize</button>
+    </nav>
+
+    <main>
+      <section id="shelf" class="view active">
+        <div class="section-heading">
+          <div><h2>My bookshelf ♡</h2><p>Your stories, all in one place.</p></div>
+          <button id="show-add">＋ Add book</button>
+        </div>
+        <form id="book-form" class="panel hidden">
+          <h3>Add a book</h3>
+          <input id="book-title" required maxlength="120" placeholder="Book title">
+          <input id="book-author" maxlength="100" placeholder="Author">
+          <select id="book-status">
+            <option value="Want to Read">Want to read</option>
+            <option value="Currently Reading">Currently reading</option>
+            <option value="Read">Finished</option>
+          </select>
+          <label>Rating (for finished books)</label>
+          <select id="book-rating">
+            <option value="5">★★★★★</option><option value="4">★★★★☆</option>
+            <option value="3">★★★☆☆</option><option value="2">★★☆☆☆</option><option value="1">★☆☆☆☆</option>
+          </select>
+          <div class="actions"><button type="submit">Add to shelf</button><button type="button" id="cancel-add" class="secondary">Cancel</button></div>
+        </form>
+        <div id="books" class="books"></div>
+        <p id="empty-books" class="empty">Your shelf is waiting for its first story. ♡</p>
+      </section>
+
+      <section id="calendar" class="view">
+        <h2>My Reading Calendar ♡</h2>
+        <p>Tap a day to mark it as a reading day. Tap it again to unmark it.</p>
+        <div class="panel calendar-panel">
+          <div class="monthbar"><button id="prev-month" class="secondary">‹</button><h3 id="month-label"></h3><button id="next-month" class="secondary">›</button></div>
+          <div class="calendar" id="calendar-grid"></div>
+          <p class="muted" id="month-count"></p>
+        </div>
+        <div class="panel">
+          <h3>Log reading time</h3>
+          <p id="selected-date" class="muted">Choose a date on the calendar first.</p>
+          <div class="actions"><input id="minutes" type="number" min="1" max="1440" placeholder="Minutes read"><button id="log-minutes">Save minutes</button></div>
+          <p id="minutes-total" class="muted"></p>
+        </div>
+      </section>
+
+      <section id="goals" class="view">
+        <h2>My Reading Goals 🎯</h2>
+        <div class="panel">
+          <h3>Yearly book challenge</h3>
+          <div class="goal-number"><strong id="goal-progress">0 / 30</strong></div>
+          <div class="progress"><span id="goal-bar"></span></div>
+          <label for="year-goal">Books to read this year</label>
+          <div class="actions"><input id="year-goal" type="number" min="1" max="500" value="30"><button id="save-goal">Save goal</button></div>
+        </div>
+        <div class="panel">
+          <h3>Daily reading goal</h3>
+          <div class="goal-number"><strong id="daily-goal-label">30 minutes</strong></div>
+          <input id="daily-goal" type="range" min="5" max="180" step="5" value="30">
+          <p class="muted">Choose a daily reading goal that feels right for you.</p>
+        </div>
+      </section>
+
+      <section id="customize" class="view">
+        <h2>Make it yours ♡</h2>
+        <div class="panel">
+          <h3>Choose your bookshelf theme</h3>
+          <div class="themes">
+            <button data-theme="cream" class="theme-choice">Vanilla</button>
+            <button data-theme="pink" class="theme-choice">Blush</button>
+            <button data-theme="sage" class="theme-choice">Sage</button>
+            <button data-theme="blue" class="theme-choice">Baby blue</button>
+            <button data-theme="lavender" class="theme-choice">Lavender</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Your reading nook</h3>
+          <p>Only your signed-in account can edit your books, calendar, goals, and theme. You can share the website address with friends; they will create their own accounts and their own shelves.</p>
+        </div>
+      </section>
+    </main>
+    <footer>♡ THE READING NOOK · HAPPY READING ♡</footer>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
