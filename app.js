@@ -1,5 +1,5 @@
-const SUPABASE_URL = https://orqyfuwzzznjbcfuqzmc.supabase.co;
-const SUPABASE_ANON_KEY = sb_publishable_EknkP1L76V5e4XrzfGy_tw_9D7l-MIx;
+const SUPABASE_URL = "https://orqyfuwzzznjbcfuqzmc.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_EknkP1L76V5e4XrzfGy_tw_9D7l-MIx";
 const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
